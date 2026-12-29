@@ -1,0 +1,28 @@
+.dbNews{width:min(840px,100%);padding:20px;max-height:93dvh;overscroll-behavior:contain}
+.dbNews>section,.newsFeed{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.dbNews>section>img{width:100%;max-height:42vh;object-fit:cover;border-radius:16px}
+.dbNews>.between{background:var(--surface);position:sticky;top:-20px;padding:10px 0;z-index:3}
+.newsFeed h2{color:var(--accent);font-size:clamp(25px,4vw,36px);letter-spacing:-.055em}
+.storyBody{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
+.storyBody>:not(.pairStory){grid-column:1/-1}
+.storyTile{position:relative;min-width:0}
+.storyTile .articleButton{padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:9px;border-radius:0;background:none;width:100%;font-size:16px;text-align:left;color:inherit;line-height:1.22}
+.storyTile .articleButton b{letter-spacing:-.03em}
+.storyTile .articleButton small{display:block;font-weight:400;font-size:12px;margin-top:6px}
+.storyPhoto{aspect-ratio:4/3;position:relative;width:100%;overflow:hidden;border-radius:15px;background:linear-gradient(137deg,var(--accent),var(--surface))}
+.storyPhoto img{width:100%;height:100%;object-fit:cover}
+.storyPhoto span{position:absolute;bottom:8px;left:8px;font-size:11px;color:white;background:#111c;padding:4px 7px;border-radius:6px;max-width:90%;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+.storyTile.lead .articleButton{font-size:clamp(23px,4vw,32px);line-height:1.09}
+.lead .storyPhoto{aspect-ratio:16/10}
+.storyTile .moreStory{position:absolute;top:4px;right:4px;border-radius:50%;background:#111b;color:white;padding:0;width:44px}
+.storyTile.brief{padding-top:12px;border-top:1px solid var(--trim)}
+.storyTile.brief .articleButton{grid-template-columns:112px minmax(0,1fr);font-size:17px}
+.storyTile.brief:nth-child(odd) .articleButton{grid-template-columns:minmax(0,1fr) 112px}
+.brief:nth-child(odd) .storyPhoto{order:1}
+.brief .moreStory{top:12px}
+.brief:nth-child(even) .moreStory{left:0}
+@media(max-width:600px){.dbNews{padding:14px;border-radius:20px 20px 0 0;margin:auto 0 0;padding-bottom:calc(22px + env(safe-area-inset-bottom))}.dbNews>.between{top:-14px}.storyTile .articleButton{font-size:15px}.storyPhoto{border-radius:12px}}
+
+.newsFeed .articleButton:hover{background:transparent!important}
+.newsFeed [role=status]:empty{display:none}
+.newsFeed .moreStory:hover,.newsFeed .moreStory{background:#101526d9!important;color:white}

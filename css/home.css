@@ -1,0 +1,72 @@
+main[data-route="0"]{max-width:960px}
+.greeting,.dayStrip,.goalLine,.cashLine,.resumeBook,.chips,.radar,.bookLine{display:flex;align-items:center;justify-content:space-between;gap:7px}
+.greeting h1{font-size:clamp(21px,5.8vw,33px);letter-spacing:-.055em}.greeting small{font-weight:700;color:var(--m)}
+.greeting button,.dayStrip button,.dbCard button,.chips button,.filmItem button{min-height:44px;font-size:14px}
+.greeting button{width:44px;background:#e8efff;color:#205dd1;border-radius:50%}.greeting .row{gap:7px}
+.dayStrip{margin:5px 0 10px;font-weight:700;font-size:14px;color:#40506c}.dayStrip button{gap:5px;padding:0 7px}.dayStrip button:last-child{color:var(--b)}
+.dash{display:grid;gap:var(--gutter);grid-template-columns:minmax(0,1fr);align-items:start}
+.dbCard,.widgetPreview{position:relative;isolation:isolate;overflow:hidden;--faint:color-mix(in srgb,var(--accent) 8%,transparent);--grain:color-mix(in srgb,var(--ink) 6%,transparent)}
+.dbCard{min-width:0;font-family:var(--type);padding:var(--pad);border:var(--stroke) solid var(--trim);border-radius:var(--radius);color:var(--ink);background-color:var(--surface);box-shadow:0 4px 15px rgb(26 43 77 / var(--shade))}
+.dbCard canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.dbCard h2,.dbSheet h2{font-size:1.17rem}
+.dbCard>.between:first-of-type{margin:-8px 0 -1px}
+.dbCard>.between button,#pickBody>.between button{color:var(--accent);font-size:.83rem}
+.dbCard>.between:last-child{margin-bottom:-9px}
+.dbCard progress,.dbSheet progress{width:100%;display:block;height:6px;accent-color:var(--accent);margin:4px 0}
+.dbCard .goalLine{border-bottom:1px solid var(--trim);gap:4px}
+.goalLine button:first-child{gap:10px;min-width:0;justify-content:start;flex:1;text-align:left}
+.goalLine span,.resumeBook b,.radar b,.releases b{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.goalLine i{display:grid;width:30px;height:30px;place-items:center;flex:none;background:var(--faint);color:var(--accent);border-radius:11px}
+.goalLine button:last-child{min-width:44px;padding:0 8px;color:var(--accent);font-size:.85rem}
+.goalLine button.done{color:var(--onAccent);background:linear-gradient(var(--accent),var(--accent)) center/100% 76% no-repeat;border-radius:22px}
+.chips,.radar{overflow:auto;scrollbar-width:none;justify-content:flex-start;max-width:100%}
+.chips button,.filmItem button{flex:none;padding:6px 12px;border-radius:14px;color:var(--accent,var(--b));background:var(--faint,#edf3ff)}
+.chips .active{background:var(--accent,var(--b));color:var(--onAccent,white)}
+.radar button,.releases button,.bookLine{flex:none;background:var(--faint);display:grid;justify-items:start;text-align:left;gap:1px;border-radius:13px;padding:9px 13px;max-width:94%;overflow:hidden}
+.radar button{min-width:118px}.releases button,.bookLine{width:100%;max-width:none;margin-top:5px;display:flex;justify-content:space-between}
+.radar b,.releases b{max-width:100%}.radar small,.releases small{font-size:.75rem}
+.dbCard small,.lifeSkin small{color:inherit;opacity:.76}
+.dbCard[data-id=resume],.dbCard[data-id=cash]{padding-block:calc(var(--pad) - 7px)}
+.cashLine,.resumeBook{width:100%;text-align:left}.cashLine small{background:var(--faint);padding:6px 9px;border-radius:14px;white-space:nowrap}
+.resumeBook img{width:34px;height:47px;border-radius:7px;object-fit:cover}.resumeBook span{flex:1;min-width:0}
+#spotlight .chips{gap:3px;background:var(--faint);padding:3px;border-radius:16px}
+#spotlight .chips button{padding:4px 6px;flex:1;font-size:13px}
+.pickQuote{display:block;text-align:left;padding:16px 2px 4px;width:100%;font:700 1.13rem/1.36 Lora,Georgia,serif!important;max-height:148px;overflow:hidden}
+.pickQuote small{display:block;font:500 .8rem/1.4 DM,sans-serif;margin-top:6px}
+.dbCard.expanded .pickQuote{max-height:none}
+#pickBody>.between{margin-bottom:-9px}#pickBody>.between div{display:flex;gap:10px}
+#miniNews>:not(.storyBody){display:none}#miniNews .storyTile.lead .articleButton{display:grid;grid-template-columns:98px 1fr;align-items:center;gap:11px}
+#miniNews .storyPhoto{aspect-ratio:1.28;border-radius:10px}
+#miniNews .storyTile.lead b{font-size:.92rem;line-height:1.25;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#miniNews .storyTile.lead .moreStory,#miniNews .storyPhoto span{display:none}
+.expanded #miniNews .storyTile.lead .articleButton{display:block}.expanded #miniNews .storyPhoto{aspect-ratio:1.6}
+.dbSheet .lifeBody,.releaseBody,.films{min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.dbSheet h3{margin-top:7px}.dbSheet form{max-width:100%}.dbSheet .between{gap:6px}
+.filmItem{display:grid;grid-template-columns:23% minmax(0,1fr);gap:13px;margin:12px 0}
+.filmItem img{width:100%;border-radius:10px}.filmItem small{display:block}.filmItem p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:.85rem;margin:6px 0}.expanded .filmItem p{display:block}
+.filmItem button{font-size:13px;margin-right:4px}.heat{display:grid;grid-template-columns:repeat(15,1fr);gap:4px}.heat i{border-radius:4px;aspect-ratio:1;background:var(--accent)}
+.skeleton{background:repeating-linear-gradient(0deg,#8392b21a 0 14px,transparent 14px 25px);height:70px;margin:10px 0;border-radius:6px}
+#studio .studioNav{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}#studio .studioNav button{flex:1 0 auto}
+@media(max-width:760px){dialog:not(#studio):not(#rrDialog){margin:auto auto 0;width:100%;border-radius:25px 25px 0 0;max-height:91dvh;padding:19px 18px calc(22px + env(safe-area-inset-bottom))}.bar{min-height:54px}.dbCard .goalLine button{font-size:.9rem}}
+@media(min-width:761px){.dash{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:dense}.dbCard[data-id=radar],.dbCard[data-id=motto],.dbCard[data-id=strip]{grid-column:1/-1}.dbCard[data-id=goals]{grid-row:span 2}.dash{align-items:stretch}}
+
+
+.dbSheet .lifeBody form[data-kind]{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-items:stretch}
+.dbSheet .lifeBody form[data-kind] label{min-width:0}
+.dbSheet .lifeBody .chips{flex-wrap:wrap}
+.dbSheet .lifeBody .chips button{padding:8px 11px}
+.dbCard .goalLine .done{text-decoration:none}
+.dbCard[data-material=Neon]{border-color:var(--accent);box-shadow:inset 0 0 13px var(--faint)}
+.dbCard[data-material=Clear]{box-shadow:none;border:0}
+.dbCard[data-material=Gradient][data-texture=None]{background-image:linear-gradient(var(--angle),var(--surface),var(--faint))}
+.dbCard[data-material=Glass]{backdrop-filter:blur(var(--blur))}
+.dbCard[data-material=Halftone][data-texture=None]{background-image:radial-gradient(var(--grain) 1.5px,transparent 1.6px);background-size:5px 5px}
+.dbCard.expanded .radar{flex-wrap:wrap}
+.dbCard.expanded .resumeBook img{width:62px;height:85px}
+.dbCard.expanded[data-id=strip]{min-height:165px}
+.dbCard.expanded .cashLine{padding:15px 2px}.dbCard.expanded .cashLine b{display:block;font-size:1.55rem}
+#studio .studioNav{flex-wrap:wrap}#studio .studioNav button{min-height:38px}
+.dbSheet .lifeBody .chips button:not(.active){background:color-mix(in srgb,var(--accent) 10%,var(--surface));color:var(--ink)}
+.dbSheet .lifeBody .chips button.active{background:var(--accent);color:var(--onAccent)}
+@media(max-width:760px){.dbSheet.lifeSkin{margin:0 auto 0;position:fixed;inset:auto 0 0}.dbCard .goalLine span{max-width:47vw}}
+

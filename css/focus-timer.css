@@ -1,0 +1,9 @@
+#focusDock,#earned,#quickFab{position:fixed;z-index:8;left:4vw;bottom:calc(78px + env(safe-area-inset-bottom));background:white;color:#142342;border:1px solid #dbe4f7;box-shadow:0 5px 24px #20346225;border-radius:23px;font-size:.87rem;font-weight:700;font-variant-numeric:tabular-nums}
+#focusDock button{padding:0 14px;min-height:44px}#countDown{color:var(--b)}
+.tools{display:grid;gap:11px;padding:0 12px 13px;width:min(92vw,310px)}
+.tools .row{justify-content:space-between}.tools input[type=number]{max-width:110px;padding:8px}
+#earned{z-index:9999;pointer-events:none;background:#182846;color:#ffe6a0;padding:14px 22px;bottom:auto;top:calc(12px + env(safe-area-inset-top))}
+#quickFab{left:auto;right:4vw;width:48px;height:48px;background:var(--b);color:white}
+@media(min-width:761px){#focusDock,#quickFab{bottom:20px}}
+@media(max-width:760px){body:not(.playing) main{padding-bottom:calc(140px + env(safe-area-inset-bottom))}}
+.playing #focusDock,body:has(#rrViewport) #focusDock{display:none}
