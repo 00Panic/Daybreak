@@ -1,5 +1,5 @@
 const prefix='daybreak-'+self.registration.scope+'-'
-const version=prefix+'9.0.0'
+const version=prefix+'9.0.1'
 const shell=[
   "./",
   "./index.html",
