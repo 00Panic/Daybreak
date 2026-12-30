@@ -42,6 +42,7 @@ export function settings(){
     <button class="primary stickySave">Save changes</button>
     <button type="button" class="soft" data-action="widgets">Scriptable widgets</button>
     <button type="button" class="soft" id="packSettings">Pack sources and local images</button>
+    <h3>Retro Vault</h3><small>Import games from Arcade. ROMs, covers and saves stay in this browser and are excluded from backups. WebAssembly performance varies by iOS version and core. A connection is needed to load the emulator. Sound starts off. Tap Layout and rotate your phone for edge controls.</small>
     <h3>Offline manga</h3><output id="space"></output><button type="button" class="soft" id="purge">Clear manga cache</button>
   </form><section id="allData" class="stack pad"></section>`)
   backupUI($('#allData'))
