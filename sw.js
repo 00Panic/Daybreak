@@ -1,8 +1,11 @@
 const prefix='daybreak-'+self.registration.scope+'-'
-const version=prefix+'8.1.0'
+const version=prefix+'9.0.0'
 const shell=[
   "./",
   "./index.html",
+  "./retro.html",
+  "./css/retro.css",
+  "./js/games/retro-vault.js",
   "./start.html",
   "./app.webmanifest",
   "./icon.png",

@@ -559,6 +559,163 @@ nav button { gap:5px;padding:10px;font-size:.89rem}
 .spinSheet{position:absolute;inset:12% 13% auto;background:#142342fa;padding:20px;border-radius:24px}.spinSheet #dot{width:150px;height:150px;margin:15px auto}.spinSheet h3{margin-bottom:10px}
 
 
+/* Game Hub styles only apply to the Arcade browser. */
+body.arcade-hub{background:#0c0e18;color:#f5f6ff;--b:#b3a6ff}
+.arcade-hub header,.arcade-hub nav{background:#111420;border-color:#262b3d;color:white}
+.arcade-hub header .circle,.arcade-hub .avatar,.arcade-hub #focusDock{background:#202537;border-color:#383d54;color:#d5d9ff}
+.arcade-hub nav button{color:#abb3cf}
+.arcade-hub nav button.sel{color:#c0b4ff;background:#292442}
+.arcade-hub header button:hover,.arcade-hub #focusDock button:hover{background-color:#292f44}
+.arcade-hub main{max-width:800px;padding-bottom:calc(152px + env(safe-area-inset-bottom))}
+.ah{--lime:#bcff73;color:#fff}
+.ah button{color:inherit}
+.ah [hidden]{display:none}
+.ah-head,.ah-sort,.ah-bank,.ah-cats,.ah-meta,.ah-import{display:flex;align-items:center;gap:8px}
+.ah-head{margin-bottom:12px}
+.ah-head h1{margin-right:auto;font-size:clamp(25px,7.4vw,38px);letter-spacing:-.055em}
+.ah-bank{color:#ffdc83;gap:4px;font-size:14px;font-weight:700}
+.ah-sort,.ah .ah-find{position:relative;justify-content:center;border-radius:16px;min-height:44px;background:#1c2031;color:#e2e5f9;font-size:13px}
+.ah-sort{padding:0 13px;gap:5px;cursor:pointer}
+.ah-sort:focus-within{outline:2px solid var(--lime)}
+.ah-sort svg{width:17px}
+.ah-sort select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
+.ah-sort option{color:#121222}
+.ah .ah-find{width:44px}
+.ah-find svg{width:21px}
+.ah input[type=search]{width:100%;background:#171d30;color:white;border:1px solid #363a50;border-radius:14px;padding:12px 16px;margin-bottom:12px;font-size:16px}
+.ah input::placeholder{color:#a8afcb}
+.ah-cats{position:relative;overflow-x:auto;scrollbar-width:none;margin:0 0 14px}
+.ah-cats::-webkit-scrollbar{display:none}
+.ah-cats button{flex:none;gap:6px;padding:0 15px;min-height:44px;border-radius:30px;font-size:14px;background:#1b1f30;color:#bfc4da;border:1px solid #2a3044}
+.ah-cats svg{width:17px;height:17px}
+.ah .ah-cats [aria-pressed=true]{background:var(--lime);color:#152113;border-color:transparent}
+.ah .ah-import{width:100%;min-height:80px;border-radius:19px;overflow:hidden;text-align:left;justify-content:start;gap:10px;background:radial-gradient(ellipse at 100% 150%,#4b3488,transparent 75%),linear-gradient(100deg,#30264f,#191934);border:1px solid #544684;padding:7px 14px 7px 9px}
+.ah-import span{width:clamp(48px,14vw,64px);flex:none;line-height:0;filter:drop-shadow(1px 4px 2px #0003)}
+.ah-import span svg{width:100%;height:auto}
+.ah-import b{font-size:clamp(14px,4.2vw,19px);letter-spacing:-.035em}
+.ah-import small{display:block;font-size:clamp(11px,2.9vw,13px);font-weight:400;color:#d4d0ed;margin-top:3px}
+.ah-import>svg{flex:none;width:36px;height:36px;margin-left:auto;border-radius:50%;padding:8px;background:#b8ff74;color:#0d1220}
+.ah-meta{margin:9px 3px 17px;justify-content:space-between;color:#a7abc5;font-size:12px}
+.ah-meta b{text-transform:uppercase;letter-spacing:.12em;font-size:10px}
+.ah-info:not(:empty),.ah-tip,.ah-empty{color:#c4cae3;font-size:14px;padding:12px 3px;overflow-wrap:anywhere}
+.ah-empty{grid-column:1/-1;text-align:center}
+.ah-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,3vw,18px)}
+.ah-tile{isolation:isolate;position:relative;aspect-ratio:16/10;min-width:0;overflow:hidden;border-radius:clamp(16px,4vw,24px);background:linear-gradient(120deg,var(--end),var(--start));box-shadow:0 5px 16px #0002}
+.ah-tile .ah-play{display:block;position:absolute;inset:0;width:100%;height:100%;overflow:hidden;text-align:left}
+.ah-pattern,.ah-play img,.ah-play:after{position:absolute;inset:0;width:100%;height:100%}
+.ah-pattern{background:repeating-radial-gradient(circle at 65% 35%,transparent 0 16%,#ffffff19 16.2% 16.9%,transparent 17.1% 23%),linear-gradient(135deg,transparent 50%,#fff1 50% 55%,transparent 55%)}
+.ah-tile:nth-child(3n+2) .ah-pattern{background:radial-gradient(#fff3 1.1px,transparent 1.4px) 0 0/10px 10px;mask-image:linear-gradient(120deg,#000,transparent)}
+.ah-tile:nth-child(3n) .ah-pattern{background:repeating-linear-gradient(120deg,#fff1 0 12%,transparent 12% 24%)}
+.ah-art{position:absolute;right:12%;top:0;height:91%;aspect-ratio:1;filter:drop-shadow(0 5px 4px #15082d44)}
+.ah-art svg{height:100%;width:100%}
+.ah-play img{object-fit:cover}
+.ah-play:after{content:"";background:linear-gradient(transparent 38%,#080b1d20 52%,#080925bd 100%);box-shadow:inset 0 1px 0 #ffffff38;border-radius:inherit}
+.ah-play strong{position:absolute;bottom:10%;left:8%;right:6%;z-index:1;line-height:1.05;font-size:clamp(16px,4.7vw,32px);letter-spacing:-.045em;font-weight:700;color:white;text-shadow:0 2px 6px #0a092579;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.ah-tile:has(.ah-edit) strong{right:26%}
+.ah-badge{position:absolute;top:10%;left:7%;padding:3px 7px;border-radius:7px;background:#07091c78;font-size:clamp(9px,2.6vw,12px);letter-spacing:.06em}
+.ah-tile .ah-star,.ah-tile .ah-edit{position:absolute;right:0;top:0;min-width:44px;min-height:44px;border-radius:50%;z-index:2;text-shadow:1px 1px 4px #000}
+.ah-star svg{width:18px;height:18px;filter:drop-shadow(0 1px 3px #1708258a)}
+.ah .ah-star[aria-pressed=true]{--star:#ffe27a;color:#ffe27a}
+.ah-tile .ah-edit{top:auto;bottom:0;letter-spacing:1px}
+.ah button:not(.primary,.sel,.body,.game):hover{background-color:#ffffff14}
+.ah button.ah-play:focus-visible{outline:3px solid white;outline-offset:-4px}
+.ah .ah-cats button[aria-pressed=true]:hover{background:var(--lime)}
+@media(max-width:365px){.ah-head{gap:5px}.ah-sort{padding:0 7px;font-size:12px}.ah-sort svg{display:none}.ah .ah-import{padding:6px;gap:5px}.ah-import>svg{width:29px;height:29px}.ah-badge{padding:3px 5px}.ah-bank{font-size:12px}}
+
+.arcade-hub #modal{color:#142342;--b:#2365ed}.arcade-hub .ah .ah-cats button:hover:not([aria-pressed=true]){background:#2b3143}
+
+@media(max-width:760px){
+ .arcade-hub .bar{gap:5px}
+ .arcade-hub .bar>.row{gap:6px}
+ .arcade-hub .bar #focusDock:not(:has(.tools,[role=status])){position:static;box-shadow:none;font-size:12px}
+ .arcade-hub .bar #countDown{padding:0 9px}
+ .arcade-hub .bar .brand{font-size:1.2rem;gap:6px}
+}
+@media(max-width:369px){.arcade-hub .bar .brand{font-size:0;gap:0}}
+.arcade-hub #focusDock:has(.tools){--b:#2365ed;color:#152547;background:white}
+.arcade-hub #focusDock .tools button:hover{background-color:#e2e9fa;color:#101426}
+
+</style>
+  <style>
+/* Retro Vault lives above the app chrome. No animated backgrounds. */
+dialog#retroPlay,dialog.rv-sheet{--rv:#c0ff6d;--dark:#0d101b;background:#161b2c;color:#f7f7ff;border:1px solid #363c55;font:16px/1.35 DM,system-ui;margin:auto;max-width:100%;box-shadow:none}
+dialog#retroPlay{position:fixed;inset:0;max-height:100dvh;width:100%;height:100dvh;padding:env(safe-area-inset-top) max(10px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(10px,env(safe-area-inset-left));border:0;border-radius:0;background:linear-gradient(#101524,#202540);overscroll-behavior:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none}
+#retroPlay[open]{display:flex;flex-direction:column;align-items:center;gap:4px}
+#retroPlay::backdrop{background:#090b14}
+#retroPlay button,.rv-sheet button{min-width:44px;min-height:44px;color:inherit;touch-action:manipulation}
+#retroPlay button[hidden]{display:none}
+#retroPlay button:hover,.rv-sheet button:hover{background-color:#ffffff12}
+.rv-tools,.rv-line,.rv-shoulders,.rv-slot,.rv-center{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.rv-tools{width:min(100%,540px);flex:none;height:56px}
+.rv-tools button{font:600 10px system-ui;flex-direction:column;gap:4px;padding:0 3px;border-radius:10px}
+.rv-tools svg,.rv-line svg{width:20px;height:20px}
+.rv-tools button[aria-pressed=true]{color:var(--rv)}
+.rv-panel{width:min(100%,calc((100dvh - 390px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * 1.3333),740px);min-width:min(100%,230px);flex:none;position:relative}
+.rv-glass{width:100%;aspect-ratio:4/3;overflow:hidden;border-radius:13px;background:#070a13;box-shadow:0 0 0 4px #060916,0 10px 30px #0005}
+.rv-glass iframe{display:block;width:100%;height:100%;border:0}
+.rv-note{font-size:13px;color:#d0d4ef;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:11px 0 0;min-height:22px}
+.rv-panel:has(.rv-retry:not([hidden])) .rv-note{white-space:normal;position:absolute;inset:15% 8% auto}
+#retroPlay .rv-retry{position:absolute;bottom:29%;left:50%;transform:translateX(-50%);background:var(--rv);color:var(--dark);padding:0 22px;border-radius:24px}
+.rv-pad{width:min(100%,500px);flex:1;min-height:260px;max-height:430px;margin:auto;position:relative;--d:max(128px,min(42vw,180px,calc(100dvh - 450px)))}
+#retroPlay .rv-pad,#retroPlay .rv-pad *{touch-action:none}
+.rv-shoulders,.rv-center{width:100%;justify-content:center;position:absolute;gap:10px}
+.rv-shoulders{top:2%}.rv-center{bottom:3%;gap:20px}
+#retroPlay .rv-center button,#retroPlay .rv-shoulders button{flex:0 1 86px;border-radius:24px;color:#e4e8fd;background:#101424;box-shadow:inset 0 1px 1px #ffffff2b,0 3px 0 #090c18;font:700 12px DM,system-ui}
+#retroPlay .rv-shoulders [data-pad]{background:#424963;flex:1 0 44px;max-width:112px}
+#retroPlay [data-turbo][aria-pressed=true]{color:var(--rv);outline:1px solid}
+.rv-cross,.rv-face{position:absolute;top:50%;left:1%;width:var(--d);height:var(--d);transform:translateY(-50%)}
+.rv-face{left:auto;right:1%}
+.rv-cross{filter:drop-shadow(0 5px 0 #050713)}
+#retroPlay .rv-cross button,.rv-cross i{position:absolute;min-width:0;min-height:0;top:32%;left:32%;width:36%;height:36%;border-radius:0;background:#393e55;font-size:0;box-shadow:inset 0 1px 1px #ffffff1f}
+.rv-cross i{pointer-events:none;box-shadow:none}
+#retroPlay .rv-cross [data-pad=up]{top:0;border-radius:10px 10px 0 0}
+#retroPlay .rv-cross [data-pad=down]{top:64%;border-radius:0 0 10px 10px;--rot:180deg}
+#retroPlay .rv-cross [data-pad=left]{left:0;border-radius:10px 0 0 10px;--rot:-90deg}
+#retroPlay .rv-cross [data-pad=right]{left:64%;border-radius:0 10px 10px 0;--rot:90deg}
+.rv-cross button:before{content:"";width:10px;height:10px;border-top:3px solid #c7cce1;border-left:3px solid #c7cce1;transform:rotate(calc(var(--rot,0deg) + 45deg))}
+#retroPlay .rv-face button{position:absolute;border-radius:50%;width:45%;height:45%;background:#ff647f;box-shadow:0 5px #9d304e,inset 0 2px 3px #fffc;color:#270e23;font-size:22px}
+#retroPlay .rv-face [data-pad=b]{left:0;bottom:10%;background:#c4a6ff;box-shadow:0 5px #7853ba,inset 0 2px 3px #fffc}
+.rv-face [data-pad=a]{right:0;top:10%}
+#retroPlay .rv-four button{height:35%;width:35%;font-size:18px}
+#retroPlay .rv-four [data-pad=a]{top:32.5%}
+#retroPlay .rv-four [data-pad=b]{left:32.5%;bottom:0}
+#retroPlay .rv-four [data-pad=y],#retroPlay .rv-four [data-pad=x]{background:#6bdaff;box-shadow:0 5px #3979b6,inset 0 2px 3px #fffc}
+.rv-four [data-pad=y]{top:32.5%;left:0}.rv-four [data-pad=x]{left:32.5%;top:0}
+#retroPlay .rv-pad [data-pad].held{filter:brightness(1.42);transform:translateY(4px);box-shadow:inset 0 2px 4px #090c1844}
+@media(orientation:landscape){
+ #retroPlay.rv-wide{overflow:hidden}
+ .rv-wide .rv-panel{width:min(68vw,calc((100dvh - 100px - env(safe-area-inset-bottom) - env(safe-area-inset-top)) * 1.333));min-width:0;margin:auto}
+ .rv-wide .rv-pad{pointer-events:none;position:absolute;top:env(safe-area-inset-top);bottom:env(safe-area-inset-bottom);width:calc(100% - 2 * max(env(safe-area-inset-left),env(safe-area-inset-right),6px));max-height:none;--d:min(22vw,40dvh,192px);opacity:.85}
+ .rv-wide .rv-pad :is(button,.rv-cross,.rv-face){pointer-events:auto}
+ .rv-wide .rv-shoulders,.rv-wide .rv-center{justify-content:space-between}
+ .rv-wide .rv-shoulders{top:17%}
+ #retroPlay.rv-wide .rv-shoulders button{flex:0 0 10vw;font-size:10px}
+ #retroPlay.rv-wide .rv-shoulders button:nth-child(2):not(:last-child){margin-right:auto}
+ #retroPlay:not(.rv-wide){overflow:auto;touch-action:pan-y}
+ #retroPlay:not(.rv-wide) .rv-panel{width:min(58vw,52dvh)}
+}
+@media(max-height:610px) and (orientation:portrait){#retroPlay .rv-tools{height:44px}.rv-tools span{display:none}.rv-pad{min-height:235px}.rv-shoulders{top:0}.rv-center{bottom:0}}
+dialog.rv-sheet{width:min(94%,460px);border-radius:24px;padding:20px;max-height:88dvh}
+.rv-sheet::backdrop{background:#050817b5}
+.rv-sheet small,.rv-sheet p{color:#bfc4e0;font-size:13px;display:block}
+.rv-sheet form,.rv-sheet form label:has(input:not([type=checkbox])){display:grid;gap:8px;min-width:0}
+.rv-sheet form{gap:15px;margin-top:20px}
+.rv-sheet input:not([type=checkbox]){font-size:16px;background:#101426;border:1px solid #3a4460;border-radius:12px;color:white;min-width:0;width:100%;padding:12px}
+.rv-sheet button.rv-go,.rv-sheet .rv-slot button{border-radius:14px;background:#353d5a;padding:0 11px}
+.rv-sheet button.rv-go{background:var(--rv);color:#191c2c}
+.rv-sheet .rv-delete,.rv-sheet output{color:#ff9dba}
+.rv-slot{border-top:1px solid #353d55;padding:16px 0;margin-top:10px}
+.rv-slot div{flex:1}
+.rv-slot img{width:52px;aspect-ratio:4/3;border-radius:5px;object-fit:cover}
+@media(max-width:375px){.rv-slot img{display:none}}
+
+.rv-sheet label:has(input[type=checkbox]){display:flex;align-items:center;gap:9px;min-height:44px}
+.rv-sheet button.rv-go:hover{background:#abef5e}
+.rv-sheet .rv-slot small{overflow-wrap:anywhere}
+#retroPlay .rv-panel:has(.rv-retry:not([hidden])) .rv-note{overflow-wrap:anywhere}
+#retroPlay .rv-tools button{flex-shrink:1}
+@media(max-width:350px){.rv-tools{gap:1px}.rv-tools button span{font-size:9px}}
+
 </style>
   <style>
 /* Studio styles are local to the customizer, new cards and reading controls. */
@@ -727,7 +884,6 @@ nav button { gap:5px;padding:10px;font-size:.89rem}
 .newsFeed .moreStory:hover,.newsFeed .moreStory{background:#101526d9!important;color:white}
 
 </style>
-  
   <style>
 #focusDock,#earned,#quickFab{position:fixed;z-index:8;left:4vw;bottom:calc(78px + env(safe-area-inset-bottom));background:white;color:#142342;border:1px solid #dbe4f7;box-shadow:0 5px 24px #20346225;border-radius:23px;font-size:.87rem;font-weight:700;font-variant-numeric:tabular-nums}
 #focusDock button{padding:0 14px;min-height:44px}#countDown{color:var(--b)}
@@ -790,7 +946,7 @@ main[data-route="0"]{max-width:960px}
 .filmItem button{font-size:13px;margin-right:4px}.heat{display:grid;grid-template-columns:repeat(15,1fr);gap:4px}.heat i{border-radius:4px;aspect-ratio:1;background:var(--accent)}
 .skeleton{background:repeating-linear-gradient(0deg,#8392b21a 0 14px,transparent 14px 25px);height:70px;margin:10px 0;border-radius:6px}
 #studio .studioNav{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}#studio .studioNav button{flex:1 0 auto}
-@media(max-width:760px){dialog:not(#studio):not(#rrDialog){margin:auto auto 0;width:100%;border-radius:25px 25px 0 0;max-height:91dvh;padding:19px 18px calc(22px + env(safe-area-inset-bottom))}.bar{min-height:54px}.dbCard .goalLine button{font-size:.9rem}}
+@media(max-width:760px){dialog:not(#studio):not(#rrDialog):not(#retroPlay){margin:auto auto 0;width:100%;border-radius:25px 25px 0 0;max-height:91dvh;padding:19px 18px calc(22px + env(safe-area-inset-bottom))}.bar{min-height:54px}.dbCard .goalLine button{font-size:.9rem}}
 @media(min-width:761px){.dash{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:dense}.dbCard[data-id=radar],.dbCard[data-id=motto],.dbCard[data-id=strip]{grid-column:1/-1}.dbCard[data-id=goals]{grid-row:span 2}.dash{align-items:stretch}}
 
 
@@ -815,6 +971,7 @@ main[data-route="0"]{max-width:960px}
 
 
 </style>
+
 </head>
 <body>
   <header><div class="bar">
@@ -5077,29 +5234,476 @@ function pairs(root){
 
 return {pairs}
 })();
+__files["js/games/retro-vault.js"]=(()=>{
+const {prefs,save}=__files["js/store.js"];
+const {esc,ico}=__files["js/ui.js"];
+
+const systems={
+  nes:['NES','fceumm'],fds:['FDS','fceumm'],sfc:['SNES','snes9x'],smc:['SNES','snes9x'],
+  gb:['GB','mgba'],gbc:['GBC','mgba'],gba:['GBA','mgba'],
+  md:['GEN','genesis_plus_gx'],gen:['GEN','genesis_plus_gx'],bin:['GEN','genesis_plus_gx']
+}
+const formats=Object.keys(systems).map(k=>'.'+k).join(',')
+function detect(name){
+  const ext=name.toLowerCase().match(/\.([a-z0-9]+)$/)?.[1]
+  if(!Object.hasOwn(systems,ext))throw Error('Unsupported extension')
+  const [system,core]=systems[ext]
+  return {system,core,ext}
+}
+const ROMS='daybreak_roms',STATES='daybreak_rom_states'
+const opened=new Map()
+function connect(name){
+  if(!opened.has(name)){
+    const promise=new Promise((resolve,reject)=>{
+      const r=indexedDB.open(name,1)
+      r.onupgradeneeded=()=>{
+        for(const s of name===ROMS?['catalog','files']:['states'])r.result.createObjectStore(s)
+      }
+      r.onsuccess=()=>{
+        r.result.onversionchange=()=>{r.result.close();opened.delete(name)}
+        resolve(r.result)
+      }
+      r.onerror=()=>reject(r.error)
+      r.onblocked=()=>reject(Error('Close other Daybreak windows and retry.'))
+    })
+    opened.set(name,promise)
+    promise.catch(()=>opened.delete(name))
+  }
+  return opened.get(name)
+}
+async function transaction(name,stores,mode,run){
+  const db=await connect(name)
+  return new Promise((resolve,reject)=>{
+    const tx=db.transaction(stores,mode)
+    const req=run(...stores.map(s=>tx.objectStore(s)))
+    tx.oncomplete=()=>resolve(req?.result)
+    tx.onabort=()=>reject(tx.error||Error('Storage request failed'))
+  })
+}
+const get=(table,key)=>transaction(ROMS,[table],'readonly',s=>s.get(key))
+const patch=(id,delta)=>transaction(ROMS,['catalog'],'readwrite',s=>{
+  const r=s.get(id)
+  r.onsuccess=()=>{if(r.result)s.put({...r.result,...delta},id)}
+})
+const stateKey=(id,slot)=>id+':'+slot
+const getState=(id,slot)=>transaction(STATES,['states'],'readonly',s=>s.get(stateKey(id,slot)))
+function putState(id,slot,state,thumbnail){
+  if(![1,2,3,'sram'].includes(slot)||!(state instanceof Blob&&state.size))throw Error('Empty or invalid save')
+  const row={id,slot,state,thumbnail,time:Date.now(),size:state.size+(thumbnail?.size||0)}
+  return transaction(STATES,['states'],'readwrite',s=>s.put(row,stateKey(id,slot)))
+}
+const catalog=()=>transaction(ROMS,['catalog'],'readonly',s=>s.getAll())
+async function usedBytes(rows){
+  let total=rows.reduce((sum,r)=>sum+r.size+(r.cover?.size||0)+(r.bios?.size||0),0)
+  await transaction(STATES,['states'],'readonly',s=>{
+    const q=s.openCursor()
+    q.onsuccess=()=>{if(q.result){total+=q.result.value.size;q.result.continue()}}
+  })
+  return total
+}
+const formatBytes=n=>n<1024?n+' B':n<1048576?(n/1024).toFixed(1)+' KB':(n/1048576).toFixed(1)+' MB'
+async function importFile(file){
+  const info=detect(file.name)
+  if(!file.size)throw Error('Empty file')
+  const blob=new Blob([await file.arrayBuffer()],{type:'application/octet-stream'})
+  const id='rom-'+crypto.randomUUID()
+  const title=file.name.replace(/\.[^.]+$/,'').replaceAll('_',' ').trim().slice(0,100)||info.system
+  const item={id,title,...info,added:Date.now(),lastPlayed:0,size:blob.size}
+  await transaction(ROMS,['catalog','files'],'readwrite',(a,b)=>{a.add(item,id);b.add(blob,id)})
+  return item
+}
+async function removeGame(id){
+  await transaction(STATES,['states'],'readwrite',s=>{
+    for(const slot of ['sram',1,2,3])s.delete(stateKey(id,slot))
+  })
+  await transaction(ROMS,['catalog','files'],'readwrite',(a,b)=>{a.delete(id);b.delete(id)})
+}
+const reason=e=>e?.name==='QuotaExceededError'?'Storage full. Free some space and retry.':e?.message||'Storage unavailable.'
+const extraKeys=tag=>tag==='GBA'?['l','r']:tag==='SNES'||tag==='GEN'?['x','y','l','r']:[]
+function dpad(x,y){
+  const out=[]
+  if(Math.hypot(x,y)<.19)return out
+  if(Math.abs(x)>.42*Math.abs(y))out.push(x>0?'right':'left')
+  if(Math.abs(y)>.42*Math.abs(x))out.push(y>0?'down':'up')
+  return out
+}
+// Each input owns its keys. Overlapping sources cannot release each other.
+function keyMixer(send){
+  const sources=new Map(),turbo=new Set()
+  let active=new Set(),on=true
+  function update(){
+    const keys=new Set()
+    for(const group of sources.values())for(const key of group)if(on||!turbo.has(key))keys.add(key)
+    for(const k of active)if(!keys.has(k))send(k,false)
+    for(const k of keys)if(!active.has(k))send(k,true)
+    active=keys
+  }
+  return {
+    set(id,keys){if(keys.length)sources.set(id,keys);else sources.delete(id);update()},
+    toggle(k){if(turbo.has(k))turbo.delete(k);else turbo.add(k);update();return turbo.has(k)},
+    tick(){if(turbo.size){on=!on;update()}},
+    clear(){sources.clear();on=true;update()}
+  }
+}
+function controls(root,system,send,signal){
+  const allowed=new Set(['left','up','down','right','start','select','a','b',...extraKeys(system)])
+  const buttons=[...root.querySelectorAll('[data-pad]')]
+  const inputs=keyMixer((key,down)=>{
+    send(key,down)
+    for(const b of buttons)if(b.dataset.pad===key)b.classList.toggle('held',down)
+  })
+  const cross=root.querySelector('.rv-cross'),pad=root.querySelector('.rv-pad')
+  const touches=new Set()
+  let active=false,frame,previous=''
+  const clear=()=>{inputs.clear();touches.clear();previous=''}
+  const release=e=>{touches.delete(e.pointerId);inputs.set(e.pointerId,[])}
+  function move(e){
+    if(!active||!touches.has(e.pointerId))return
+    const {clientX:x,clientY:y}=e
+    const r=cross.getBoundingClientRect()
+    const u=2*(x-r.left)/r.width-1,v=2*(y-r.top)/r.height-1
+    const key=document.elementFromPoint(x,y)?.closest('[data-pad]')?.dataset.pad
+    inputs.set(e.pointerId,Math.max(Math.abs(u),Math.abs(v))<=1?dpad(u,v):allowed.has(key)?[key]:[])
+  }
+  pad.addEventListener('pointerdown',e=>{
+    if(!active||!e.target.closest('.rv-cross,[data-pad],.rv-face'))return
+    e.preventDefault()
+    pad.setPointerCapture(e.pointerId)
+    touches.add(e.pointerId);move(e)
+  },{signal})
+  pad.addEventListener('pointermove',move,{signal})
+  for(const name of ['pointerup','pointercancel','lostpointercapture'])pad.addEventListener(name,release,{signal})
+  pad.addEventListener('contextmenu',e=>e.preventDefault(),{signal})
+  for(const b of root.querySelectorAll('[data-turbo]'))b.onclick=()=>{
+    b.setAttribute('aria-pressed',inputs.toggle(b.dataset.turbo))
+  }
+  const tick=setInterval(()=>{if(active)inputs.tick()},68)
+  const map=['b','a','y','x','l','r',null,null,'select','start',null,null,'up','down','left','right']
+  function poll(){
+    if(!active)return
+    const keys=new Set()
+    try{
+      for(const gp of navigator.getGamepads?.()||[]){
+        if(!gp?.connected)continue
+        map.forEach((k,i)=>{if(allowed.has(k)&&gp.buttons[i]?.pressed)keys.add(k)})
+        const [x,y]=gp.axes
+        if(Math.hypot(x,y)>.48)dpad(x,y).forEach(k=>keys.add(k))
+      }
+    }catch{}
+    const stamp=[...keys].join(',')
+    if(stamp!==previous){inputs.set('controller',[...keys]);previous=stamp}
+    frame=requestAnimationFrame(poll)
+  }
+  window.addEventListener('blur',clear,{signal})
+  function enabled(value){
+    if(value===active)return
+    active=value
+    if(active)poll()
+    else{cancelAnimationFrame(frame);clear()}
+  }
+  signal.addEventListener('abort',()=>{enabled(false);clearInterval(tick)})
+  return enabled
+}
+
+function dialog(title,label=''){
+  const d=document.createElement('dialog')
+  d.className='rv-sheet'
+  d.setAttribute('aria-label',title)
+  d.innerHTML=`<div class="rv-line"><div><small>${esc(label)}</small><h2>${esc(title)}</h2></div><button aria-label="Close" class="rv-close">${ico('close')}</button></div>`
+  d.querySelector('button').onclick=()=>d.close()
+  d.addEventListener('close',()=>d.remove(),{once:true})
+  document.body.append(d)
+  return d
+}
+async function editGame(item,hooks){
+  const d=dialog('Game details',item.system+' · '+formatBytes(item.size))
+  const form=document.createElement('form')
+  form.innerHTML=`<label>Title<input name="title" type="text" required maxlength="100" value="${esc(item.title)}"></label>
+  <label>${item.cover?'Replace cover':'Add a cover'}<input name="photo" type="file" accept="image/*"></label>
+  ${item.cover?'<label><input type="checkbox" name="remove"> Remove current cover</label>':''}
+  ${item.ext==='fds'?`<label>Disk System BIOS · disksys.rom ${item.bios?'(installed)':''}<input name="bios" type="file" accept=".rom,.bin"></label>`:''}
+  <label><input type="checkbox" name="star" ${hooks.favorite(item.id)?'checked':''}> Favorite</label>
+  <p>Last played · ${item.lastPlayed?new Date(item.lastPlayed).toLocaleString():'Never'}</p>
+  <output role="status"></output><button class="rv-go">Save changes</button>
+  <button type="button" class="rv-delete">Delete game and saves</button>`
+  d.append(form)
+  const report=e=>form.querySelector('output').textContent=reason(e)
+  form.onsubmit=async e=>{
+    e.preventDefault()
+    const a=form.elements, title=a.namedItem('title').value.trim()
+    if(!title)return report(Error('Enter a title.'))
+    const change={title}
+    const photo=a.photo.files[0],bios=a.bios?.files[0]
+    try{
+      if(a.remove?.checked)change.cover=null
+      if(photo){
+        if(!/^image\/(jpeg|png|webp|avif|gif|heic|heif)$/i.test(photo.type))throw Error('Choose a photo in a supported format.')
+        const url=URL.createObjectURL(photo)
+        try{
+          const img=new Image()
+          img.src=url;await img.decode()
+          const c=document.createElement('canvas'),scale=Math.min(1,960/Math.max(img.width,img.height))
+          c.width=Math.max(1,Math.round(img.width*scale));c.height=Math.max(1,Math.round(img.height*scale))
+          c.getContext('2d').drawImage(img,0,0,c.width,c.height)
+          change.cover=await new Promise(resolve=>c.toBlob(resolve,'image/jpeg',.88))
+          if(!change.cover)throw Error('Try another photo.')
+        }finally{URL.revokeObjectURL(url)}
+      }
+      if(bios){
+        if(bios.size!==8192)throw Error('Choose your own 8 KB disksys.rom file.')
+        change.bios=new Blob([await bios.arrayBuffer()])
+      }
+      await patch(item.id,change)
+      hooks.setFavorite(item.id,a.star.checked)
+      d.close()
+      hooks.reload()
+    }catch(e){report(e)}
+  }
+  form.querySelector('.rv-delete').onclick=async()=>{
+    if(!confirm('Delete “'+item.title+'”, its cover, battery save and all three slots from this device?'))return
+    try{await removeGame(item.id);hooks.forget(item.id);d.close();hooks.reload()}catch(e){report(e)}
+  }
+  d.showModal()
+}
+const paths={
+  pause:'M8 5v14M16 5v14',resume:'M6 4v16l13-8z',restart:'M4 11a8 8 0 1 1 2 7M4 5v6h6',
+  file:'M4 4h12l4 4v12H4zM8 4v6h7V4M8 20v-6h8v6',
+  muted:'M3 9h4l5-5v16l-5-5H3zM16 10l5 5m0-5-5 5',
+  audio:'M3 9h4l5-5v16l-5-5H3zM16 9q3 3 0 6m3-9q6 6 0 12',
+  rotate:'M2 7h20v11H2zM9 10h6v5H9z',exit:'M10 5l-7 7 7 7M3 12h18'
+}
+const symbol=id=>`<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.2"><path d="${paths[id]}"/></svg>`
+const keyButton=k=>`<button data-pad="${k}" aria-label="${k}">${k.toUpperCase()}</button>`
+const tool=(id,label)=>`<button data-tool="${id}" aria-label="${label}" title="${label}">${symbol(id)}<span>${label}</span></button>`
+function playerMarkup(item){
+  const extra=extraKeys(item.system)
+  return `<div class="rv-tools">${tool('exit','Exit')}${tool('pause','Pause')}${tool('restart','Restart')}${tool('file','Saves')}${tool('muted','Sound')}${tool('rotate','Layout')}</div>
+  <div class="rv-panel"><div class="rv-glass"></div><div class="rv-note" role="status">Opening local file…</div><button class="rv-retry" hidden>Retry</button></div>
+  <div class="rv-pad">
+    <div class="rv-shoulders">${extra.includes('l')?keyButton('l'):''}
+     <button data-turbo="b" aria-pressed="false">Turbo B</button><button data-turbo="a" aria-pressed="false">Turbo A</button>
+     ${extra.includes('r')?keyButton('r'):''}</div>
+    <div class="rv-cross" role="group" aria-label="Directional pad">${['up','left','right','down'].map(keyButton).join('')}<i></i></div>
+    <div class="rv-face ${extra.includes('x')?'rv-four':''}">${extra.includes('x')?keyButton('x')+keyButton('y'):''}${keyButton('b')+keyButton('a')}</div>
+    <div class="rv-center">${keyButton('select')+keyButton('start')}</div>
+  </div>`
+}
+async function openGame(item,hooks){
+  if(item.ext==='fds'&&!item.bios){editGame(item,hooks);return}
+  const root=document.createElement('dialog')
+  root.id='retroPlay'
+  root.setAttribute('aria-label',item.title)
+  root.innerHTML=playerMarkup(item)
+  document.body.append(root);root.showModal()
+  const $=s=>root.querySelector(s),btn=k=>$('[data-tool="'+k+'"]')
+  const note=$('.rv-note'),retry=$('.rv-retry'),glass=$('.rv-glass')
+  const life=new AbortController(),{signal}=life
+  let pipe,frame,sequence=0,ready=false,paused=false,busy=false,leaving=false,started=false
+  let blob,muted=prefs.retroMuted!==false,watch,backup,pendingState
+  const requests=new Map()
+  const enable=controls(root,item.system,(key,down)=>pipe?.postMessage({command:'press',value:{key,down}}),signal)
+  const status=t=>{note.textContent=t}
+  const describe=()=>status(item.system+'  ·  '+item.title)
+  const request=(command,value,ms=6000)=>new Promise((resolve,reject)=>{
+    if(!pipe)return reject(Error('Player not connected.'))
+    const id=++sequence
+    const timer=setTimeout(()=>{requests.delete(id);reject(Error('Operation timed out.'))},ms)
+    requests.set(id,{resolve,reject,timer})
+    pipe.postMessage({id,command,value})
+  })
+  const update=()=>{
+    for(const key of ['file','restart','pause'])btn(key).disabled=!ready||busy
+    btn('exit').disabled=busy||leaving
+    btn('muted').disabled=busy||!ready
+    btn('pause').innerHTML=symbol(paused?'resume':'pause')+'<span>'+(paused?'Resume':'Pause')+'</span>'
+    btn('pause').setAttribute('aria-label',btn('pause').title=paused?'Resume':'Pause')
+    btn('muted').innerHTML=symbol(muted?'muted':'audio')+'<span>'+(muted?'Muted':'Sound')+'</span>'
+    btn('muted').setAttribute('aria-label',btn('muted').title=muted?'Enable audio':'Mute audio')
+    enable(ready&&!paused&&!busy&&!leaving)
+  }
+  async function pause(value){
+    paused=value;update()
+    await request(value?'pause':'resume')
+    if(value)status('Paused · '+item.title);else describe()
+  }
+  async function battery(){
+    if(!ready||backup)return backup
+    backup=(async()=>{
+      let data
+      // Non-battery cartridges do not emit a .srm file.
+      try{data=await request('sram',null,1200)}catch{return}
+      if(data?.size)await putState(item.id,'sram',data)
+    })().finally(()=>{backup=null})
+    return backup
+  }
+  async function stop(){
+    clearTimeout(watch);enable(false)
+    if(ready)try{await battery()}catch{status('Could not write battery save. Check storage.')}
+    ready=false
+    if(pipe){
+      try{await request('exit',null,1500)}catch{}
+      pipe.close();pipe=null
+    }
+    frame?.remove()
+    for(const r of requests.values()){clearTimeout(r.timer);r.reject(Error('Player closed.'))}
+    requests.clear()
+  }
+  async function leave(){
+    if(leaving||busy)return
+    leaving=true;update();status('Closing game…')
+    life.abort()
+    await stop()
+    root.close();root.remove()
+    hooks.reload()
+  }
+  btn('exit').onclick=leave
+  root.oncancel=e=>{e.preventDefault();leave()}
+  function fail(text){
+    clearTimeout(watch);ready=false;update()
+    status(text);retry.hidden=false
+    if(frame)frame.hidden=true
+  }
+  function receive({data:m}){
+    if(m.id){
+      const r=requests.get(m.id)
+      if(r){clearTimeout(r.timer);requests.delete(m.id);if(m.error)r.reject(Error(m.error));else r.resolve(m.result)}
+      return
+    }
+    if(leaving)return
+    if(m.event==='failure')return fail(m.data)
+    clearTimeout(watch)
+    if(m.event==='ready')describe()
+    if(m.event==='starting'){
+      status('Loading '+item.core+'…')
+      watch=setTimeout(()=>fail('The core took too long. Check your connection or file.'),60000)
+    }
+    if(m.event==='playing'){
+      if(!retry.hidden)return
+      ready=true;paused=false;pendingState=null
+      describe();update()
+      if(!started){
+        started=true
+        hooks.played(item.id)
+        patch(item.id,{lastPlayed:Date.now()}).catch(e=>status(reason(e)))
+      }
+      if(document.hidden)pause(true).catch(e=>status(reason(e)))
+    }
+  }
+  async function boot(){
+    retry.hidden=true;update()
+    status('Preparing local game…')
+    try{
+      blob??=await get('files',item.id)
+      if(!(blob instanceof Blob))throw Error('Game file missing. Reimport it from Files.')
+      const sram=(await getState(item.id,'sram'))?.state
+      if(leaving)return
+      const channel=new MessageChannel()
+      pipe=channel.port1;pipe.onmessage=receive
+      const f=frame=document.createElement('iframe')
+      f.title='Retro Vault screen'
+      f.setAttribute('sandbox','allow-scripts')
+      f.allow='autoplay'
+      f.onload=()=>{
+        f.onload=null
+        if(f!==frame||leaving)return
+        f.contentWindow.postMessage({core:item.core,tag:item.system,fileName:'game.'+item.ext,blob,bios:item.bios,sram,muted,state:pendingState},'*',[channel.port2])
+      }
+      watch=setTimeout(()=>fail('Player unavailable. Connect to the internet and retry.'),35000)
+      f.src='./retro.html'
+      glass.replaceChildren(f)
+    }catch(e){fail(reason(e))}
+  }
+  retry.onclick=async()=>{retry.hidden=true;await stop();await boot()}
+  async function operation(fn){
+    if(!ready||busy||leaving)return
+    busy=true;update()
+    try{await fn()}catch(e){status(reason(e))}finally{busy=false;update()}
+  }
+  btn('pause').onclick=()=>operation(()=>pause(!paused))
+  btn('restart').onclick=()=>operation(async()=>{
+    if(confirm('Restart this game? Unsaved progress will be lost.')){
+      await request('restart');paused=false;describe()
+    }
+  })
+  btn('muted').onclick=()=>operation(async()=>{
+    // A genuinely muted boot has no audio driver. Switch drivers by carrying
+    // the current state into a fresh instance, never running both at once.
+    status('Keeping your place…')
+    if(!paused)await pause(true)
+    pendingState=(await request('save')).state
+    if(!pendingState?.size)throw Error('Could not preserve your place. Sound unchanged.')
+    await stop()
+    prefs.retroMuted=muted=!muted;save()
+    await boot()
+  })
+  const layout=()=>{
+    root.classList.toggle('rv-wide',prefs.retroWide!==false)
+    btn('rotate').setAttribute('aria-pressed',prefs.retroWide!==false)
+  }
+  btn('rotate').onclick=()=>{
+    prefs.retroWide=prefs.retroWide===false;save();layout()
+    status(prefs.retroWide?'Rotate phone for edge controls':'Stacked controls')
+  }
+  layout()
+  btn('file').onclick=()=>operation(async()=>{
+    const wasPaused=paused
+    const rows=await Promise.all([1,2,3].map(k=>getState(item.id,k)))
+    if(!paused)await pause(true)
+    const d=dialog('Save states',item.title)
+    const links=[]
+    for(let i=0;i<3;i++){
+      const row=rows[i],line=document.createElement('div')
+      line.className='rv-slot'
+      if(row?.thumbnail)links.push(URL.createObjectURL(row.thumbnail))
+      line.innerHTML=`${row?.thumbnail?`<img src="${links.at(-1)}" alt="">`:''}<div><b>Slot ${i+1}</b><small>${row?new Date(row.time).toLocaleString():'Empty'}</small></div><button>Save</button><button ${row?'':'disabled'}>Load</button>`
+      const [store,load]=line.querySelectorAll('button')
+      store.onclick=()=>{
+        if(row&&!confirm('Replace slot '+(i+1)+'?'))return
+        choose({slot:i+1})
+      }
+      load.onclick=()=>choose({state:row.state})
+      d.append(line)
+    }
+    let command
+    function choose(choice){command=choice;d.close()}
+    d.showModal()
+    await new Promise(resolve=>d.addEventListener('close',resolve,{once:true}))
+    links.forEach(url=>URL.revokeObjectURL(url))
+    try{
+      if(command?.state){await request('load',command.state)}
+      if(command?.slot){
+        status('Saving slot '+command.slot+'…')
+        const {state,thumbnail}=await request('save')
+        await putState(item.id,command.slot,state,thumbnail)
+      }
+    }finally{if(!wasPaused&&!document.hidden)await pause(false)}
+    if(command)status((command.slot?'Saved · Slot '+command.slot:'State loaded')+(paused?' · Paused':''))
+  })
+  document.addEventListener('visibilitychange',()=>{
+    if(!document.hidden||!ready||busy)return
+    if(!paused)pause(true).catch(e=>status(reason(e)))
+    battery().catch(e=>status(reason(e)))
+  },{signal})
+  window.addEventListener('open-day',leave,{signal})
+  window.addEventListener('pagehide',()=>{if(ready)battery().catch(()=>{})},{signal})
+  await boot()
+}
+
+return {formats,detect,getState,putState,catalog,usedBytes,formatBytes,importFile,removeGame,reason,extraKeys,dpad,keyMixer,editGame,openGame}
+})();
 __files["js/views/arcade.js"]=(()=>{
+const {catalog,importFile,openGame,editGame,usedBytes,formatBytes,formats,reason}=__files["js/games/retro-vault.js"];
 const {wordle}=__files["js/games/wordle.js"];
 const {blackjack}=__files["js/games/blackjack.js"];
 const {sprint}=__files["js/games/tetris.js"];
-const {db,prefs,stats}=__files["js/store.js"];
-const {main,$,actions,ico,go}=__files["js/ui.js"];
+const {db,prefs,stats,save}=__files["js/store.js"];
+const {main,$,actions,ico,go,esc}=__files["js/ui.js"];
 const {mute,sound}=__files["js/audio.js"];
 const {words}=__files["js/games/words.js"];
 const {pool}=__files["js/games/pool.js"];
 const {grill}=__files["js/games/grill.js"];
 const {packs}=__files["js/games/packs.js"];
 const {pairs}=__files["js/games/pairs.js"];
-
-
-
-
-
-
-
-
-
-
-
 const games=[
   ['Word Trails','Swipe to solve the crossword',words,'words'],
   ['8-Ball','Practice, AI or pass & play',pool,'pool'],
@@ -5110,22 +5714,205 @@ const games=[
   ['Blackjack','Six decks · 3:2',blackjack,'blackjack'],
   ['Stack Sprint','40 lines or endless',sprint,'stack']
 ]
-function tiles(n=8){
-  return `<div class="grid">${games.slice(0,n).map(([title,subtitle,,id],i)=>{
-    const s=stats(id)
-    return `<button class="game" data-action="game|${i}"><span class="arcGlyph" style="--h:${[228,164,15,270,328,197,146,253][i]}">${['Aa','⑧','♨','✧','◈','A–Z','A♠','▟'][i]}</span><b>${title}</b><small>${subtitle}</small>
-    ${n===8?`<small>${s.wins} wins · Best ${s.best} · Streak ${s.streak}</small>`:''}</button>`
-  }).join('')}</div>`
+
+// Small original geometric marks, sized in tile units. All artwork is inline.
+const path=(d,fill='none',stroke='currentColor',w=2)=>`<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`
+const rect=(x,y,w,h,r,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}"/>`
+const dot=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`
+const letter=(x,y,t,size=15,c='#151935')=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="${size}" font-family="DM,system-ui" font-weight="bold" fill="${c}">${t}</text>`
+const star=path('M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z','var(--star,none)')
+const chipIcons={
+ All:path('M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z'),
+ Retro:path('M4 5h16v15H4zM4 9h16M8 15h4M10 13v4M16 14h.1M18 16h.1'),
+ Card:path('M7 3h12v16H7zM4 7v15h11M13 8l2 3-2 3-2-3z'),
+ Board:path('M4 4h16v16H4zM8 8h.1M12 12h.1M16 16h.1'),
+ Sports:path('M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M3 12h18M12 3v18M6 6q6 6 0 12M18 6q-6 6 0 12'),
+ Word:path('M3 19 9 5l6 14M5 15h8M15 8h6M18 8v11'),Favorites:star
+}
+const svg=(shape,size=24)=>`<svg aria-hidden="true" viewBox="0 0 ${size} ${size}">${shape}</svg>`
+const turn=(degrees,s)=>`<g transform="rotate(${degrees} 50 50)">${s}</g>`
+const block=(x,y,c,t='')=>rect(x,y+3,21,21,5,'#10162f70')+rect(x,y,21,21,5,c)+letter(x+10,y+16,t)
+const marks={
+ pool:turn(-19,path('M5 68L98 4','#fff','#f8c586',7)+path('M7 67L96 5','none','white',2)+dot(54,52,33,'#090f1d')+dot(54,48,30,'#1e293e')+dot(51,45,19,'#fff')+letter(51,55,'8',31)+path('M30 35q4-9 17-12','none','#63708b',3)+dot(86,69,12,'#d3eafe')+dot(84,66,10,'white')),
+ blackjack:turn(-18,rect(20,15,45,64,6,'#ff6475')+letter(30,34,'A',17,'white'))+turn(13,rect(39,11,46,66,6,'#dee5fc')+rect(39,10,46,64,6,'white')+letter(48,28,'A',16)+path('M62 27C58 33 40 43 50 51Q55 55 61 48L58 58H67L63 48Q69 55 75 50C82 42 69 35 62 27Z','#172343','none')),
+ five:turn(-10,['G','U','E','S','S'].map((c,i)=>block(14+i%3*24,23+Math.floor(i/3)*24,['#c0ff79','#ffe691','#fff','#fff','#c0ff79'][i],c)).join('')+block(62,47,'#ffffff60')),
+ stack:turn(9,[[18,51],[41,51],[64,51],[41,28],[18,28],[64,28],[64,5]].map(([x,y],i)=>block(x,y,i<4?'#ffdb5d':i===4?'#84e7ff':'#fd81bf')+path(`M${x+4} ${y+9}v-5h11`,'none','#ffffffa0',2)).join('')),
+ words:turn(8,path('M23 55L52 19L77 56L48 73','none','#afffff',7)+[[23,55,'W'],[52,19,'O'],[77,56,'R'],[48,73,'D']].map(([x,y,t],i)=>dot(x,y,14,i===3?'#ceff81':'#fff')+letter(x,y+6,t,17)).join('')),
+ packs:turn(13,rect(25,7,52,75,5,'#ffd36a')+rect(28,15,46,59,4,'#8038e5')+path('M25 10H77M25 79H77','none','#fff5a9',4)+path('M51 21Q55 39 69 43Q55 48 51 66Q48 49 32 43Q48 39 51 21Z','#ffe275','#fffab9')+dot(34,24,3,'white')+dot(66,65,3,'white')),
+ grill:turn(-9,rect(16,57,70,17,9,'#ffbe51')+rect(15,47,72,14,7,'#542333')+path('M19 45L37 44L57 54 78 44','none','#ffe783',7)+rect(14,36,74,9,5,'#a8ec55')+path('M18 34C18 0 83 0 83 34Z','#ffc154','none')+path('M34 24l3-2m12-4h4m11 3 3 2','none','#fff5d8',3)),
+ pairs:turn(-17,rect(16,14,46,61,9,'#ffd564')+dot(39,44,12,'white'))+turn(15,rect(38,13,46,61,9,'#fff')+path('M61 32C50 20 35 39 61 55C87 39 72 20 61 32Z','#f63277','none')),
+ retro:turn(-10,rect(17,11,66,69,6,'#e7ecff')+rect(22,11,8,69,1,'#b2bada')+rect(35,16,42,36,4,'#313157')+path('M43 32H55M49 26V38','none','#fff',4)+dot(64,38,3,'#bdff7f')+dot(71,32,3,'#ff7598')+path('M42 60h23m-23 6h23','none','#8a96b9',3))
+}
+const signs={
+ pool:['8-Ball Pool','Sports','VS','#0dae9b','#024555','billiards'],
+ blackjack:['Blackjack','Card','COIN','#f96862','#861444','casino'],
+ words:['Word Swipe','Word','PLAY','#25afe4','#2443b7','crossword trails'],
+ five:['Five Letters','Word','DAILY','#7dbe29','#1b615f','wordle'],
+ packs:['Pack Opener','Card','COIN','#bd61ff','#5914b1','studio vault cards'],
+ stack:['Stack Sprint','Board','40L','#6c77ff','#242569','tetris blocks'],
+ grill:['Rush Hour Grill','Board','TIME','#ff9630','#c33c13','cooking'],
+ pairs:['Pairs','Board','TIME','#fa5c9e','#972568','memory'],
+ retro:['Retro','Retro','ROM','#7768f9','#352177','']
+}
+const builtIns=['pool','blackjack','words','stack','packs','five','grill','pairs'].map(id=>{
+  const [title,category,badge,from,to,tags]=signs[id]
+  return {id,title,category,badge,from,to,tags,index:games.findIndex(g=>g[3]===id)}
+})
+const sorts=['Recent','A–Z','Most Played']
+const categories=Object.keys(chipIcons)
+if(!prefs.arcade||typeof prefs.arcade!=='object'||Array.isArray(prefs.arcade))prefs.arcade={}
+const meta=prefs.arcade
+if(!Array.isArray(meta.favorites))meta.favorites=[]
+if(!Array.isArray(meta.recentlyPlayed))meta.recentlyPlayed=[]
+if(!meta.launches||typeof meta.launches!=='object')meta.launches={}
+if(!categories.includes(meta.category))meta.category='All'
+if(!sorts.includes(meta.sort))meta.sort='Recent'
+const favorite=id=>meta.favorites.includes(id)
+function setFavorite(id,yes){
+  meta.favorites=meta.favorites.filter(k=>k!==id)
+  if(yes)meta.favorites.unshift(id)
+  save()
+}
+function forget(id){
+  meta.recentlyPlayed=meta.recentlyPlayed.filter(k=>k!==id)
+  delete meta.launches[id];setFavorite(id,false)
+}
+function played(id){
+  meta.recentlyPlayed=[id,...meta.recentlyPlayed.filter(k=>k!==id)].slice(0,150)
+  meta.launches[id]=(meta.launches[id]??db.stats[id]?.plays??0)+1
+  save()
+}
+function plays(id){return Math.max(meta.launches[id]||0,db.stats[id]?.plays||0)}
+function recent(id){const i=meta.recentlyPlayed.indexOf(id);return i<0?0:151-i}
+function tile(item){
+  const {id,title,system,coverURL,from,to,badge}=item
+  const label=esc(title),starred=favorite(id)
+  return `<article class="ah-tile" style="--start:${from};--end:${to}" data-id="${id}">
+    <button class="ah-play" aria-label="Play ${label}" title="${label} · ${plays(id)} plays">
+      <span class="ah-pattern"></span>
+      <span class="ah-art">${svg(marks[system?'retro':id],100)}</span>
+      ${coverURL?`<img src="${coverURL}" alt="" loading="lazy">`:''}
+      <span class="ah-badge">${esc(system||badge)}</span><strong>${label}</strong>
+    </button>
+    <button class="ah-star" aria-pressed="${starred}" aria-label="Favorite ${label}">${svg(star)}</button>
+    ${system?`<button class="ah-edit" aria-label="Edit ${label}">•••</button>`:''}
+  </article>`
+}
+function tiles(n=8){return builtIns.slice(0,n).map(tile).join('')}
+function hub(){
+  const shell=document.createElement('section')
+  shell.className='ah'
+  shell.innerHTML=`<div class="ah-head"><h1>Arcade</h1><div class="ah-bank">◈ <span data-coins>${db.coins}</span></div>
+    <label class="ah-sort">${ico('sort')}<b></b><select aria-label="Sort games">${sorts.map(name=>`<option>${name}</option>`).join('')}</select></label>
+    <button class="ah-find" aria-label="Search games" aria-expanded="false">${ico('search')}</button>
+  </div>
+  <input type="search" hidden placeholder="Search games or consoles" aria-label="Search games or consoles" autocapitalize="off">
+  <div class="ah-cats">${categories.map(k=>`<button data-cat="${k}">${svg(chipIcons[k])}${k}</button>`).join('')}</div>
+  <button class="ah-import"><span>${svg(marks.retro,100)}</span><div><b>Import NES / Retro ROM</b><small>From Files · No ROMs or BIOS included</small></div>${ico('plus')}</button>
+  <input type="file" accept="${formats}" multiple hidden aria-label="Choose ROM files">
+  <div class="ah-meta"><b>Retro Vault</b><span>Checking storage…</span></div>
+  <div class="ah-info" role="status"></div>
+  <div class="ah-grid"></div>
+  <p class="ah-tip" hidden>Tap ••• to rename, add a cover or delete. Genesis uses .bin, .md or .gen. FDS requires your own disksys.rom.</p>`
+  main.replaceChildren(shell)
+  document.body.classList.add('arcade-hub')
+  const dock=document.getElementById('focusDock')
+  if(dock)document.querySelector('header .bar>.row')?.before(dock)
+  const find=q=>shell.querySelector(q)
+  const grid=find('.ah-grid'),info=find('.ah-info'),files=find('input[type=file]'),search=find('input[type=search]'),sort=find('select')
+  let rows=[],urls=[],generation=0
+  function release(){urls.forEach(u=>URL.revokeObjectURL(u));urls=[]}
+  const hooks={reload,played,setFavorite,favorite,forget}
+  function paint(){
+    const query=search.value.trim().toLowerCase()
+    for(const b of shell.querySelectorAll('[data-cat]'))b.setAttribute('aria-pressed',b.dataset.cat===meta.category)
+    sort.value=meta.sort
+    find('.ah-sort b').textContent=meta.sort
+    const list=[...rows,...builtIns].filter(x=>
+      (meta.category==='All'||meta.category===x.category||(meta.category==='Favorites'&&favorite(x.id)))&&
+      [x.title,x.tags,x.system,x.category].join(' ').toLowerCase().includes(query))
+    list.sort((a,b)=>meta.sort==='A–Z'?a.title.localeCompare(b.title):
+      (meta.sort==='Most Played'?plays(b.id)-plays(a.id):0)||recent(b.id)-recent(a.id)||(b.lastPlayed||b.added||0)-(a.lastPlayed||a.added||0))
+    grid.innerHTML=list.map(tile).join('')||`<p class="ah-empty">${query?'No matches. Try a different title.':meta.category==='Favorites'?'Tap a star to keep a game here.':'Import a game from Files to start your library.'}</p>`
+    find('.ah-tip').hidden=meta.category!=='Retro'&&!rows.length
+  }
+  function revealChip(){
+    const box=find('.ah-cats'),b=find('[aria-pressed=true]')
+    if(b)box.scrollLeft=b.offsetLeft-box.clientWidth/2+b.offsetWidth/2
+  }
+  async function reload(){
+    const n=++generation
+    try{
+      const data=await catalog()
+      if(n!==generation)return
+      release()
+      rows=data.map(x=>{
+        const coverURL=x.cover?URL.createObjectURL(x.cover):''
+        if(coverURL)urls.push(coverURL)
+        return {...x,category:'Retro',coverURL,from:signs.retro[3],to:signs.retro[4],tags:x.core}
+      })
+      paint()
+      const size=await usedBytes(data)
+      if(n===generation)find('.ah-meta span').textContent=data.length+' game'+(data.length===1?'':'s')+' · '+formatBytes(size)+' on device'
+    }catch(e){find('.ah-meta span').textContent='Storage unavailable';info.textContent=reason(e)}
+  }
+  find('.ah-import').onclick=()=>files.click()
+  files.onchange=async()=>{
+    const picked=[...files.files]
+    files.value=''
+    if(!picked.length)return
+    const errors=[]
+    find('.ah-import').disabled=true
+    for(const [i,file] of picked.entries()){
+      info.textContent=`Importing ${i+1} / ${picked.length}…`
+      try{await importFile(file)}catch(e){errors.push(file.name+' · '+reason(e))}
+    }
+    find('.ah-import').disabled=false
+    info.textContent=errors.join(' · ')
+    if(errors.length!==picked.length){
+      if(!['All','Retro'].includes(meta.category))meta.category='Retro'
+      search.value='';save()
+      await reload();revealChip()
+    }
+  }
+  grid.onclick=e=>{
+    const target=e.target.closest('button')
+    if(!target)return
+    const id=target.closest('article').dataset.id
+    const current=[...rows,...builtIns].find(x=>x.id===id)
+    if(!current)return
+    if(target.classList.contains('ah-star')){
+      setFavorite(id,!favorite(id));paint();return
+    }
+    if(target.classList.contains('ah-edit'))return editGame(current,hooks)
+    if(current.system)openGame(current,hooks).catch(e=>info.textContent=reason(e))
+    else go(3,current.index)
+  }
+  find('.ah-cats').onclick=e=>{
+    const k=e.target.closest('[data-cat]')?.dataset.cat
+    if(k){meta.category=k;save();paint();revealChip()}
+  }
+  find('.ah-find').onclick=e=>{
+    search.hidden=!search.hidden
+    e.currentTarget.setAttribute('aria-expanded',!search.hidden)
+    if(!search.hidden)search.focus();else{search.value='';paint()}
+  }
+  search.oninput=paint
+  sort.onchange=()=>{meta.sort=sort.value;save();paint()}
+  paint();revealChip();reload()
+  return ()=>{
+    generation++;release()
+    if(dock)document.body.append(dock)
+    document.body.classList.remove('arcade-hub')
+  }
 }
 actions.game=(_,i)=>go(3,i)
 actions.mute=btn=>{mute(!prefs.muted);btn.textContent=prefs.muted?'Unmute':'Mute';sound('pick')}
 function arcade(game){
   const wallet=`<div class="row"><span class="pill">◈ <span data-coins>${db.coins}</span></span><button class="soft" data-action="mute">${prefs.muted?'Unmute':'Mute'}</button></div>`
-  if(game===undefined){
-    main.innerHTML=`<div class="top between"><h1>Arcade</h1>${wallet}</div>${tiles()}`
-    return
-  }
+  if(game===undefined)return hub()
   const setup=game==='sources',[name,,run,id]=games[setup?3:+game],s=stats(id)
+  if(!setup)played(id)
   main.innerHTML=`<div class="screen"><div class="top between"><div class="row"><button class="circle" aria-label="Exit game" data-action="route|3">${ico('close')}</button><h2>${name}</h2></div>${wallet}</div><div id="play"></div><p class="pad muted" id="gameStats"></p></div>`
   const update=()=>$('#gameStats').textContent=`${s.plays} played · ${s.wins} wins · Best ${s.best} · Best streak ${s.longest} · Combo ×${s.combo}`
   update()
@@ -5672,20 +6459,12 @@ const {backupUI}=__files["js/cloud-sync.js"];
 const {clearCache,meter}=__files["js/offline-cache.js"];
 const {tmdbKey,setKey}=__files["js/api/movies.js"];
 const {feeds}=__files["js/api/news.js"];
+__files["js/views/studio.js"];
 const {teams,films}=__files["js/views/discover.js"];
 const {prefs,db,save,today}=__files["js/store.js"];
 const {DEFAULT_PROXY,TRANSLATIONS,LANGUAGES}=__files["js/config.js"];
 const {$,esc,actions,pop,toast,render,modal,go}=__files["js/ui.js"];
 const {mute}=__files["js/audio.js"];
-
-
-
-
-
-
-
-
-
 
 function options(name,values){
   return `<select name="${name}">${Object.entries(values).map(([k,v])=>`<option value="${k}" ${String(prefs[name])===k?'selected':''}>${v}</option>`).join('')}</select>`
@@ -5720,6 +6499,7 @@ function settings(){
     <button class="primary stickySave">Save changes</button>
     <button type="button" class="soft" data-action="widgets">Scriptable widgets</button>
     <button type="button" class="soft" id="packSettings">Pack sources and local images</button>
+    <h3>Retro Vault</h3><small>Import games from Arcade. ROMs, covers and saves stay in this browser and are excluded from backups. WebAssembly performance varies by iOS version and core. A connection is needed to load the emulator. Sound starts off. Tap Layout and rotate your phone for edge controls.</small>
     <h3>Offline manga</h3><output id="space"></output><button type="button" class="soft" id="purge">Clear manga cache</button>
   </form><section id="allData" class="stack pad"></section>`)
   backupUI($('#allData'))

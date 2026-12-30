@@ -109,3 +109,13 @@ For the separate legacy JSON loader, add a key to `PACK_SOURCES` in `js/config.j
 Optional Gist sync uses a GitHub token with Gist read/write permission. Enter it in the app only. Save the Gist ID and passphrase separately. Gist backups include Money data, are encrypted in the browser and cannot be recovered without your passphrase. Pulling a backup replaces local state. Do not commit exports, passwords, tokens or private files to a public repository.
 
 Optional development tests use Node 24. Run `node tests/daybreak.mjs`, `node tests/pass3.mjs` and `node --experimental-vm-modules tests/check.mjs` from the site root. Network tests use fixtures. Keep the dictionary license alongside the word data.
+
+## Arcade and Retro Vault
+
+Open Arcade, choose **Import NES / Retro ROM**, then select one or several uncompressed files you have permission to use. The Vault contains no games or BIOS. Supported file names include .nes and .fds (FCEUmm), .sfc and .smc (Snes9x), .gb, .gbc and .gba (mGBA), and .md, .gen and .bin (Genesis Plus GX). Only Genesis cartridges are supported for .bin. For FDS, attach your own disksys.rom in game details.
+
+Tap the three dots to edit a name or set a cover. A star pins a game to Favorites. Search, category and sorting work across the original games and local cartridges. The storage readout sums the stored game, cover, BIOS, save and thumbnail bytes. It excludes database overhead.
+
+Open a cartridge and tap Play. The sandboxed player fetches Nostalgist.js and its emulator core online. The ROM is passed to the player locally. Use a trusted browser with WebAssembly enabled. Speed and audio behavior vary by device and iOS version. Muted starts without an audio driver. Changing sound takes a temporary snapshot and requires tapping Play again. Layout switches between stacked controls and edge controls when you rotate the phone. Turbo repeats while holding A or B. Standard Bluetooth gamepads are supported where the browser exposes the Gamepad API.
+
+**Saves** has three manual slots per imported game. Use Exit to flush supported in-game battery saves. On iOS, import and play in the same Home Screen installation. Daybreak uses daybreak_roms and daybreak_rom_states in IndexedDB. These files stay out of JSON and Gist backups. Keep original files separately. Removing the app, clearing website data or browser eviction may erase the Vault.

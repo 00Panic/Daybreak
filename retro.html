@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Retro Vault · Player</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;overflow:hidden;background:#070a13;color:white;font:600 15px system-ui;height:100%}
+canvas{width:100%!important;height:100%!important;image-rendering:pixelated;display:block;outline:none}
+div{position:fixed;inset:0;display:grid;justify-items:center;align-content:center;gap:14px;text-align:center;background:radial-gradient(ellipse at top,#27235b,#0d1121 82%);padding:14px}
+[hidden]{display:none}
+small{letter-spacing:.2em;color:#b4afff;font-size:10px}
+button{padding:0 32px;border:0;border-radius:40px;min-height:48px;background:#b8ff6a;color:#151924;font:bold 17px system-ui;touch-action:manipulation;cursor:pointer}
+#fallback{position:fixed;bottom:8px;left:50%;transform:translateX(-50%);font-size:13px;white-space:nowrap;padding:0 20px}
+</style>
+</head>
+<body>
+<canvas width="640" height="480" aria-label="Game screen"></canvas>
+<div id="boot"><small>RETRO VAULT</small><span id="status" role="status">Preparing cartridge…</span><button id="play" hidden>▶ Play</button></div>
+<button id="fallback" hidden>Tap to Start</button>
+<script type="module">
+// The parent gives this opaque sandbox just one cartridge, over a private port.
+const $=id=>document.getElementById(id)
+let port,emulator,options,Nostalgist,launching,closed=false,muted
+const signal=new AbortController()
+const notify=(event,data)=>port.postMessage({event,data})
+const message=text=>$('status').textContent=text
+const canvas=document.querySelector('canvas')
+function audio(){
+  try{return emulator?.getEmscriptenAL()?.currentCtx?.audioCtx}catch{return null}
+}
+function resumeAudio(){
+  if(!muted)audio()?.resume?.().catch(()=>{$('fallback').hidden=false})
+}
+$('fallback').onclick=()=>{
+  canvas.focus()
+  emulator?.resume()
+  resumeAudio()
+  $('fallback').hidden=true
+}
+async function shutdown(){
+  closed=true
+  if(emulator){try{await emulator.exit()}finally{emulator=null}}
+  signal.abort()
+}
+async function act({command,value}){
+  switch(command){
+    case 'exit':return shutdown()
+    case 'press':return value.down?emulator.pressDown(value.key):emulator.pressUp(value.key)
+    case 'pause':return emulator.pause()
+    case 'resume':resumeAudio();return emulator.resume()
+    case 'restart':return emulator.restart()
+    case 'save':{
+      const {state,thumbnail}=await emulator.saveState()
+      return {state,thumbnail}
+    }
+    case 'load':return emulator.loadState(value)
+    case 'sram':return emulator.saveSRAM()
+  }
+}
+window.addEventListener('message',async e=>{
+  if(e.source!==parent||port||!e.ports[0])return
+  port=e.ports[0]
+  port.onmessage=async({data})=>{
+    try{
+      const result=await act(data)
+      if(data.id)port.postMessage({id:data.id,result})
+    }catch(err){if(data.id)port.postMessage({id:data.id,error:err.message||'Operation failed'})}
+  }
+  options=e.data
+  muted=options.muted
+  message('Loading Nostalgist…')
+  try{
+    const {Nostalgist:Engine}=await import('https://esm.run/nostalgist').catch(()=>import('https://cdn.jsdelivr.net/npm/nostalgist@0.23.0/+esm'))
+    Nostalgist=Engine
+    if(typeof Nostalgist?.launch!=='function')throw Error('Library unavailable')
+    if(closed)return
+    message(options.tag+'  /  '+(muted?'Muted':'Sound on'))
+    $('play').hidden=false
+    notify('ready')
+  }catch{notify('failure','Nostalgist could not load. Connect to the internet and retry.')}
+})
+$('play').onclick=()=>{
+  if(launching||closed)return
+  $('play').hidden=true
+  message('Starting '+options.tag+'…')
+  notify('starting')
+  if(!muted){try{if(navigator.audioSession)navigator.audioSession.type='ambient'}catch{}}
+  const {core,fileName,blob,sram,bios,state}=options
+  // Keep launch in this click stack. No fetch, IDB or other await before it.
+  const retroarchConfig={
+    audio_enable:!muted,audio_mute_enable:muted,...(muted?{audio_driver:'null'}:{}),
+    savestate_thumbnail_enable:true,video_smooth:false,
+    suspend_screensaver_enable:false,pause_nonactive:false,input_player1_joypad_index:16,
+    rewind_enable:false,video_shader_enable:false
+  }
+  try{
+    launching=Nostalgist.launch({
+      core,rom:{fileName,fileContent:blob},element:canvas,retroarchConfig,
+      size:{width:640,height:480},signal:signal.signal,
+      ...(sram?{sram}:{}),...(bios?{bios:{fileName:'disksys.rom',fileContent:bios}}:{})
+    })
+    launching.then(async instance=>{
+      emulator=instance
+      if(closed){await shutdown();return}
+      if(state)await emulator.loadState(state)
+      $('boot').hidden=true
+      canvas.focus()
+      notify('playing')
+      resumeAudio()
+      $('fallback').hidden=!(emulator.getStatus?.()==='paused'||(!muted&&audio()?.state==='suspended'))
+    }).catch(failure)
+  }catch(error){failure(error)}
+}
+function failure(error){
+  if(!closed)notify('failure',error?.message?.slice(0,135)||'Could not start this cartridge. Check its format or try another core.')
+}
+</script>
+</body>
+</html>
