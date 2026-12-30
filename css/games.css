@@ -139,3 +139,79 @@
 #spin i,#dot i{position:absolute;border-radius:50%;background:#d03040;translate:-50% -50%;width:18%;height:18%}
 .spinSheet{position:absolute;inset:12% 13% auto;background:#142342fa;padding:20px;border-radius:24px}.spinSheet #dot{width:150px;height:150px;margin:15px auto}.spinSheet h3{margin-bottom:10px}
 
+
+/* Game Hub styles only apply to the Arcade browser. */
+body.arcade-hub{background:#0c0e18;color:#f5f6ff;--b:#b3a6ff}
+.arcade-hub header,.arcade-hub nav{background:#111420;border-color:#262b3d;color:white}
+.arcade-hub header .circle,.arcade-hub .avatar,.arcade-hub #focusDock{background:#202537;border-color:#383d54;color:#d5d9ff}
+.arcade-hub nav button{color:#abb3cf}
+.arcade-hub nav button.sel{color:#c0b4ff;background:#292442}
+.arcade-hub header button:hover,.arcade-hub #focusDock button:hover{background-color:#292f44}
+.arcade-hub main{max-width:800px;padding-bottom:calc(152px + env(safe-area-inset-bottom))}
+.ah{--lime:#bcff73;color:#fff}
+.ah button{color:inherit}
+.ah [hidden]{display:none}
+.ah-head,.ah-sort,.ah-bank,.ah-cats,.ah-meta,.ah-import{display:flex;align-items:center;gap:8px}
+.ah-head{margin-bottom:12px}
+.ah-head h1{margin-right:auto;font-size:clamp(25px,7.4vw,38px);letter-spacing:-.055em}
+.ah-bank{color:#ffdc83;gap:4px;font-size:14px;font-weight:700}
+.ah-sort,.ah .ah-find{position:relative;justify-content:center;border-radius:16px;min-height:44px;background:#1c2031;color:#e2e5f9;font-size:13px}
+.ah-sort{padding:0 13px;gap:5px;cursor:pointer}
+.ah-sort:focus-within{outline:2px solid var(--lime)}
+.ah-sort svg{width:17px}
+.ah-sort select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
+.ah-sort option{color:#121222}
+.ah .ah-find{width:44px}
+.ah-find svg{width:21px}
+.ah input[type=search]{width:100%;background:#171d30;color:white;border:1px solid #363a50;border-radius:14px;padding:12px 16px;margin-bottom:12px;font-size:16px}
+.ah input::placeholder{color:#a8afcb}
+.ah-cats{position:relative;overflow-x:auto;scrollbar-width:none;margin:0 0 14px}
+.ah-cats::-webkit-scrollbar{display:none}
+.ah-cats button{flex:none;gap:6px;padding:0 15px;min-height:44px;border-radius:30px;font-size:14px;background:#1b1f30;color:#bfc4da;border:1px solid #2a3044}
+.ah-cats svg{width:17px;height:17px}
+.ah .ah-cats [aria-pressed=true]{background:var(--lime);color:#152113;border-color:transparent}
+.ah .ah-import{width:100%;min-height:80px;border-radius:19px;overflow:hidden;text-align:left;justify-content:start;gap:10px;background:radial-gradient(ellipse at 100% 150%,#4b3488,transparent 75%),linear-gradient(100deg,#30264f,#191934);border:1px solid #544684;padding:7px 14px 7px 9px}
+.ah-import span{width:clamp(48px,14vw,64px);flex:none;line-height:0;filter:drop-shadow(1px 4px 2px #0003)}
+.ah-import span svg{width:100%;height:auto}
+.ah-import b{font-size:clamp(14px,4.2vw,19px);letter-spacing:-.035em}
+.ah-import small{display:block;font-size:clamp(11px,2.9vw,13px);font-weight:400;color:#d4d0ed;margin-top:3px}
+.ah-import>svg{flex:none;width:36px;height:36px;margin-left:auto;border-radius:50%;padding:8px;background:#b8ff74;color:#0d1220}
+.ah-meta{margin:9px 3px 17px;justify-content:space-between;color:#a7abc5;font-size:12px}
+.ah-meta b{text-transform:uppercase;letter-spacing:.12em;font-size:10px}
+.ah-info:not(:empty),.ah-tip,.ah-empty{color:#c4cae3;font-size:14px;padding:12px 3px;overflow-wrap:anywhere}
+.ah-empty{grid-column:1/-1;text-align:center}
+.ah-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,3vw,18px)}
+.ah-tile{isolation:isolate;position:relative;aspect-ratio:16/10;min-width:0;overflow:hidden;border-radius:clamp(16px,4vw,24px);background:linear-gradient(120deg,var(--end),var(--start));box-shadow:0 5px 16px #0002}
+.ah-tile .ah-play{display:block;position:absolute;inset:0;width:100%;height:100%;overflow:hidden;text-align:left}
+.ah-pattern,.ah-play img,.ah-play:after{position:absolute;inset:0;width:100%;height:100%}
+.ah-pattern{background:repeating-radial-gradient(circle at 65% 35%,transparent 0 16%,#ffffff19 16.2% 16.9%,transparent 17.1% 23%),linear-gradient(135deg,transparent 50%,#fff1 50% 55%,transparent 55%)}
+.ah-tile:nth-child(3n+2) .ah-pattern{background:radial-gradient(#fff3 1.1px,transparent 1.4px) 0 0/10px 10px;mask-image:linear-gradient(120deg,#000,transparent)}
+.ah-tile:nth-child(3n) .ah-pattern{background:repeating-linear-gradient(120deg,#fff1 0 12%,transparent 12% 24%)}
+.ah-art{position:absolute;right:12%;top:0;height:91%;aspect-ratio:1;filter:drop-shadow(0 5px 4px #15082d44)}
+.ah-art svg{height:100%;width:100%}
+.ah-play img{object-fit:cover}
+.ah-play:after{content:"";background:linear-gradient(transparent 38%,#080b1d20 52%,#080925bd 100%);box-shadow:inset 0 1px 0 #ffffff38;border-radius:inherit}
+.ah-play strong{position:absolute;bottom:10%;left:8%;right:6%;z-index:1;line-height:1.05;font-size:clamp(16px,4.7vw,32px);letter-spacing:-.045em;font-weight:700;color:white;text-shadow:0 2px 6px #0a092579;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.ah-tile:has(.ah-edit) strong{right:26%}
+.ah-badge{position:absolute;top:10%;left:7%;padding:3px 7px;border-radius:7px;background:#07091c78;font-size:clamp(9px,2.6vw,12px);letter-spacing:.06em}
+.ah-tile .ah-star,.ah-tile .ah-edit{position:absolute;right:0;top:0;min-width:44px;min-height:44px;border-radius:50%;z-index:2;text-shadow:1px 1px 4px #000}
+.ah-star svg{width:18px;height:18px;filter:drop-shadow(0 1px 3px #1708258a)}
+.ah .ah-star[aria-pressed=true]{--star:#ffe27a;color:#ffe27a}
+.ah-tile .ah-edit{top:auto;bottom:0;letter-spacing:1px}
+.ah button:not(.primary,.sel,.body,.game):hover{background-color:#ffffff14}
+.ah button.ah-play:focus-visible{outline:3px solid white;outline-offset:-4px}
+.ah .ah-cats button[aria-pressed=true]:hover{background:var(--lime)}
+@media(max-width:365px){.ah-head{gap:5px}.ah-sort{padding:0 7px;font-size:12px}.ah-sort svg{display:none}.ah .ah-import{padding:6px;gap:5px}.ah-import>svg{width:29px;height:29px}.ah-badge{padding:3px 5px}.ah-bank{font-size:12px}}
+
+.arcade-hub #modal{color:#142342;--b:#2365ed}.arcade-hub .ah .ah-cats button:hover:not([aria-pressed=true]){background:#2b3143}
+
+@media(max-width:760px){
+ .arcade-hub .bar{gap:5px}
+ .arcade-hub .bar>.row{gap:6px}
+ .arcade-hub .bar #focusDock:not(:has(.tools,[role=status])){position:static;box-shadow:none;font-size:12px}
+ .arcade-hub .bar #countDown{padding:0 9px}
+ .arcade-hub .bar .brand{font-size:1.2rem;gap:6px}
+}
+@media(max-width:369px){.arcade-hub .bar .brand{font-size:0;gap:0}}
+.arcade-hub #focusDock:has(.tools){--b:#2365ed;color:#152547;background:white}
+.arcade-hub #focusDock .tools button:hover{background-color:#e2e9fa;color:#101426}
